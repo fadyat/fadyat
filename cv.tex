@@ -102,7 +102,6 @@
 \renewcommand{\labelitemii}{$\circ$}
 
 \newcommand{\resumeDesc}[1]{\begin{adjustwidth}{5pt}{0pt}\vspace{-2pt}{\small{#1}}\end{adjustwidth}}
-\newcommand{\mysim}{{\mathbf{\small \sim}}}
 
 \begin{document}
 
@@ -124,56 +123,53 @@
 \resumeExpSubheading
 {Avito}
 {}
-{Software Engineer, STaaS}
-{Oct. 2023 - Present}
+{Senior Software Engineer, STaaS}
+{Oct 2023 -- Present}
 {\skill{Go} \skill{Kubernetes} \skill{S3} \skill{Python}}
 \resumeDesc{
 \begin{itemize}
     \item
-        Launched isolated S3 environments as an autonomous service: independent service discovery and secret storage,
-        availability even when cut off from the rest of the platform, serving \textbf{2.7k\plus{} buckets for 48 teams}.
+        Built Avito's backup platform for \textbf{4k\plus{} production databases} across \textbf{5\plus{} engines},
+        automating \textbf{9k\plus{} test restores daily}.
     \item
-        Built zero-downtime S3 bucket migration across \textbf{dozens of clusters} of a \textbf{petabyte-scale} platform:
-        a custom migrator with distributed locks
-        and a fully S3-compatible proxy sustaining \textbf{15k RPS} with under \textbf{20 ms} added latency during live migrations.
+        Designed a selective backup archival algorithm for sharded databases,\\
+        projected to reduce cold storage usage by \textbf{91\% (3.1~PiB)} for~PostgreSQL and MongoDB alone.
     \item
-        Initiated and feature-led the design of a cold storage tier for archiving \textbf{petabytes} of backups
-        with consistency verification for sharded databases, landing it on the platform's annual roadmap.
+        Launched autonomous S3 environments across multiple regions, resilient to network isolation\\
+        and serving \textbf{3.7k\plus{} buckets for 176\plus{} teams}.
     \item
-        Integrated LLM tooling into daily work: \textbf{1.9x} the team's average velocity and \textbf{top-1 in AI adoption} in the unit.
+        Built zero-downtime S3 bucket migration across \textbf{dozens of clusters} on a \textbf{petabyte-scale platform},\\
+        using distributed locks and an S3-compatible proxy handling \textbf{15k RPS} with up to \textbf{20 ms} of added latency.
     \item
-        Led the development of a backup verification platform that \textbf{verifies all backups across the entire company}:
-        \textbf{10k\plus{} backups daily} across multiple storage systems, up from monthly checks.
+        Optimized backup verification scheduling, achieving \textbf{2--3x faster checks}
+        and \textbf{20\%\plus{} lower peak Ceph load}.
     \item
-        Engineered a verification scheduling algorithm accounting for database size, priority, and cluster load,
-        delivering \textbf{2--3x faster verifications} (from 5h to 2h for 11 TB) and \textbf{20\%\plus{} lower peak Ceph load}.
-    \item
-        Implemented automated volume expansion via the Kubernetes Controller and CSI driver,
-        \textbf{reducing expansion time by 90\%}.
+        Achieved \textbf{1.9x the team's average velocity} and earned an \textbf{above-expectations rating}\\
+        while sharing AI tools and skills with teammates for coding, PR reviews, and on-call work.
 \end{itemize}
 }
 
 \resumeExpSubheading
 {Tinkoff}
 {}
-{Site Reliability Engineer - Intern, DWH Ingest}
-{March 2023 - June 2023}
+{Site Reliability Engineer Intern, DWH Ingest}
+{Mar 2023 -- Jun 2023}
 {\skill{Java} \skill{Kubernetes} \skill{Kafka}}
 \resumeDesc{
 \begin{itemize}
-    \item Co-engineered a solution for \textbf{zero-downtime} migration of \textbf{hundreds of} Kafka topics across clusters utilizing Schema Registry.
+    \item Co-engineered a solution for \textbf{zero-downtime} migration of \textbf{hundreds of Kafka topics} across clusters using Schema Registry.
     \item Migrated builds to Artifactory with JAR caching, \textbf{speeding up repeat builds by 35--40\%}.
 \end{itemize}}
 
 \resumeExpSubheading
 {Playrix}
 {}
-{Software Engineer - Intern, Automation Team}
-{July 2022 - Sept. 2022}
+{Software Engineer Intern, Automation Team}
+{Jul 2022 -- Sep 2022}
 {\skill{Python} \skill{AWS} \skill{Vault} \skill{Consul}}
 \resumeDesc{
 \begin{itemize}
-    \item Led the transition of internal automation serving \textbf{$\mysim$4k employees} from a monolith to microservices.
+    \item Led the transition of internal automation serving \textbf{4k employees} from a monolith to microservices.
 \end{itemize}}
 
 \resumeSubHeadingListEnd
@@ -183,14 +179,17 @@
 \resumeEduSubheading
 {ITMO University}
 {Master's degree, Highload Systems Software}
-{Sept. 2024 - June 2026}
-{Thesis: Zero-downtime S3 bucket migration across clusters
-(\href{https://www.ipkn.itmo.ru/news/luchshie-vkr-2026-yandex}{among the program's best theses})}
+{Sep 2024 -- Jun 2026}
+{\makecell[tl]{
+    \textnormal{\textbf{Yandex School of Data Analysis (YSDA)} courses in Rust, Computer Networks, and Operating Systems} \\
+    Thesis: Zero-downtime S3 bucket migration across clusters
+    (\href{https://www.ipkn.itmo.ru/news/luchshie-vkr-2026-yandex}{among the program's best theses})
+}}
 
 \resumeEduSubheading
 {ITMO University}
 {Bachelor's degree, Software Engineering}
-{Sept. 2020 - July 2024}
+{Sep 2020 -- Jul 2024}
 {Thesis: Automated backup verification platform}
 
 \resumeSubHeadingListEnd
@@ -199,17 +198,34 @@
 \resumeSubHeadingListStart
 
 \resumeProjSubheading
-{Yandex Contributions}
+{Community Contributions}
 {}
-{\skill{C\plus\plus} \skill{Go} \skill{LSP}}
-{2023 - 2025}
+{\skill{FerretDB} \skill{WAL-G} \skill{Mentoring}}
+{2023 -- Present}
 \resumeDesc{
 \begin{itemize}
     \item
-        Co-developed LSP features (declaration lookup, usage search) at \href{https://sourcecraft.dev/}{SourceCraft},
+        Advised students on tech careers at Avito's ICPC NEF booth.
+    \item
+        Added nested-field indexing to \href{https://github.com/FerretDB/FerretDB/pull/3972}{FerretDB}'s SQLite driver
+        and per-object size logging to \href{https://github.com/wal-g/wal-g/pull/2718}{WAL-G}'s copy commands.
+    \item
+        Mentored \textbf{40\plus{} students} in the \href{https://education.vk.company/centrums}{VK course}, completing \textbf{500\plus{} code reviews}.
+\end{itemize}
+}
+
+\resumeProjSubheading
+{Yandex Contributions}
+{}
+{\skill{C\plus\plus} \skill{Go} \skill{LSP}}
+{2023 -- 2025}
+\resumeDesc{
+\begin{itemize}
+    \item
+        Co-developed LSP features (declaration lookup, usage search) at \href{https://sourcecraft.dev/}{Sourcecraft},
         introducing incremental caching for performance.
     \item
-        Benchmarked multiple C\plus\plus{} hashtable implementations in aggregation workloads
+        Benchmarked multiple C\plus\plus{} hash table implementations in aggregation workloads
         for the \href{https://ydb.tech/}{YDB} query engine.
     \item
         Ranked \textbf{top 2 out of 46} students in the \href{https://yandex.ru/yaintern/schools/summer}{Yandex School of Backend Development},
@@ -218,32 +234,18 @@
 }
 
 \resumeProjSubheading
-{Community Contributions}
-{}
-{\skill{FerretDB} \skill{Mentoring}}
-{2023 - 2025}
-\resumeDesc{
-\begin{itemize}
-    \item
-        Implemented nested-field index creation in
-        \href{https://github.com/FerretDB/FerretDB/pulls?q=is:pr+author:fadyat+is:closed}{FerretDB}'s SQLite driver,
-        merged upstream.
-    \item
-        Mentored \textbf{40\plus{} students} in the \href{https://education.vk.company/centrums}{VK course}, completing \textbf{500\plus{} code reviews}.
-\end{itemize}
-}
-
-\resumeProjSubheading
-{School Olympiads}
+{Programming Contests and Olympiads}
 {}
 {\skill{Competitive programming} \skill{Mathematics}}
 {2020}
 \resumeDesc{
 \begin{itemize}
     \item
-        Prize-winner of the National Mathematics Olympiad (MIPT), awarded a \textbf{full tuition} waiver at university.
+        Competed in the \textbf{2020 ICPC quarterfinals}.
     \item
-        Prize-winner of the regional round of the National School Olympiad in Programming.
+        Won a prize in the National Mathematics Olympiad (MIPT) and received a \textbf{full tuition waiver} at university.
+    \item
+        Won a prize in the regional round of the National School Olympiad in Programming.
 \end{itemize}
 }
 
@@ -261,7 +263,7 @@
 }
 \vspace{-7pt}
 \item{
-    \small{\textbf{Programming Languages}: Go, Rust, Python}
+    \small{\textbf{Programming Languages}: Go, Rust, C\plus\plus{}, Python}
 }
 % \vspace{-7pt}
 % \item{
